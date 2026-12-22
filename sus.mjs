@@ -383,14 +383,17 @@ function putContent(dir, hash, body) {
   return existed
 }
 
+const HASH = /^[0-9a-f]{64}$/
+
 function getContent(dir, hash) {
+  if (!HASH.test(hash)) return null
   const path = join(dir, `${hash}.json`)
   if (!existsSync(path)) return null
   return JSON.parse(readFileSync(path, 'utf-8'))
 }
 
 function recordExists(hash) {
-  return existsSync(join(RECORDS, `${hash}.json`))
+  return HASH.test(hash) && existsSync(join(RECORDS, `${hash}.json`))
 }
 
 // --- Files (content-addressed binary blobs) ---
@@ -405,7 +408,8 @@ function normalizeFileHash(h) {
 }
 
 function fileExists(hash) {
-  return existsSync(join(FILES, normalizeFileHash(hash)))
+  const h = normalizeFileHash(hash)
+  return HASH.test(h) && existsSync(join(FILES, h))
 }
 
 function putFile(hash, buf, mimeType) {
@@ -420,6 +424,7 @@ function putFile(hash, buf, mimeType) {
 
 function getFile(hash) {
   const h = normalizeFileHash(hash)
+  if (!HASH.test(h)) return null
   const path = join(FILES, h)
   if (!existsSync(path)) return null
   const buf = readFileSync(path)
