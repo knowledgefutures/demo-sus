@@ -1217,6 +1217,14 @@ const routes = [
 
 const CORS = { 'Access-Control-Allow-Origin': '*' }
 
+// Files are always downloaded, never opened as a page on this host.
+const FILE_HEADERS = {
+  ...CORS,
+  'X-Content-Type-Options': 'nosniff',
+  'Content-Security-Policy': 'sandbox',
+  'Content-Disposition': 'attachment',
+}
+
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost')
 
@@ -1254,7 +1262,11 @@ const server = createServer(async (req, res) => {
         }
         return sendJson(res, 404, { error: 'file not found' })
       }
-      res.writeHead(200, { ...CORS, 'Content-Type': f.mimeType, 'Content-Length': f.size })
+      res.writeHead(200, {
+        ...FILE_HEADERS,
+        'Content-Type': f.mimeType,
+        'Content-Length': f.size,
+      })
       return res.end(req.method === 'HEAD' ? undefined : f.buf)
     }
 

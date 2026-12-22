@@ -140,7 +140,7 @@ Files (content-addressed blobs):
 | Method | Path                                               | Notes                        |
 | ------ | -------------------------------------------------- | ---------------------------- |
 | `PUT`  | `/api/collections/:owner/:slug/files/sha256:<hex>` | upload; server verifies hash |
-| `GET`  | `/api/collections/:owner/:slug/files/:hash`        | download                     |
+| `GET`  | `/api/collections/:owner/:slug/files/:hash`        | download (an attachment)     |
 | `HEAD` | `/api/collections/:owner/:slug/files/:hash`        | existence + size + type      |
 
 ### Example
